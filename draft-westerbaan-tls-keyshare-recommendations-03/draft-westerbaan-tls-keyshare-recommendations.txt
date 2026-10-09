@@ -6,18 +6,18 @@ Transport Layer Security                                B. E. Westerbaan
 Internet-Draft                                                Cloudflare
 Updates: 8446, 9325 (if approved)                        M. Usama Sardar
 Intended status: Standards Track                              TU Dresden
-Expires: 29 October 2026                                   27 April 2026
+Expires: 12 April 2027                                    9 October 2026
 
 
-               Updated recommendations for TLS keyshares
+               Updated Recommendations for TLS Key Shares
           draft-westerbaan-tls-keyshare-recommendations-latest
 
 Abstract
 
-   This document recommends X25519MLKEM768 for use in TLS by updating
-   its entry in the TLS Supported Groups registry (previously EC Named
-   Curve Registry) to Recommended in the light of the future arrival of
-   cryptographically relevant quantum computers.
+   This document updates the TLS Supported Groups registry (previously
+   EC Named Curve Registry) in the light of the future arrival of
+   cryptographically relevant quantum computers: it removes the
+   Recommended status from non-post-quantum key shares.
 
    [[ NOTE We use key share in the title and here as it's more accurate
    than "group" and perhaps more well known in the context TLS than key
@@ -58,7 +58,7 @@ Status of This Memo
    time.  It is inappropriate to use Internet-Drafts as reference
    material or to cite them other than as "work in progress."
 
-   This Internet-Draft will expire on 29 October 2026.
+   This Internet-Draft will expire on 12 April 2027.
 
 Copyright Notice
 
@@ -95,9 +95,9 @@ Table of Contents
 
    To address this threat, this document updates the TLS Supported
    Groups registry (https://www.iana.org/assignments/tls-parameters/tls-
-   parameters.xhtml#tls-parameters-8) to mark X25519MLKEM768 as
-   Recommended (Y) as defined in Section 6 of [RFC9847], as it is a
-   post-quantum key share with widespread support.
+   parameters.xhtml#tls-parameters-8) as defined in Section 6 of
+   [RFC9847]: it removes the Recommended status from non-post-quantum
+   key shares by setting them to N.
 
 2.  Conventions and Definitions
 
@@ -110,11 +110,12 @@ Table of Contents
 3.  Security Considerations
 
    Before the arrival of a CRQC, a TLS connection that negotiated a non-
-   post quantum key share can be recorded and decrypted in the future.
+   post quantum key share can be recorded to be decrypted in the future.
 
    After the arrival of a CRQC, allowing a non-post quantum key share to
-   be negotiated allows for an active quantum attack that achieves MITM,
-   even if the server certificate is post quantum.
+   be negotiated allows for eavesdrop or an active quantum attack that
+   achieves MITM or impersonation, even if the server certificate is
+   post quantum.
 
 4.  IANA Considerations
 
@@ -123,13 +124,19 @@ Table of Contents
    parameters.xhtml#tls-parameters-8), according to the procedures in
    Section 6 of [RFC9847] as follows.
 
-                 +=======+================+=============+
-                 | Value | Description    | Recommended |
-                 +=======+================+=============+
-                 | 4588  | X25519MLKEM768 | Y           |
-                 +-------+----------------+-------------+
+                   +=======+=============+=============+
+                   | Value | Description | Recommended |
+                   +=======+=============+=============+
+                   | 23    | secp256r1   | N           |
+                   +-------+-------------+-------------+
+                   | 24    | secp384r1   | N           |
+                   +-------+-------------+-------------+
+                   | 29    | x25519      | N           |
+                   +-------+-------------+-------------+
+                   | 30    | x448        | N           |
+                   +-------+-------------+-------------+
 
-                                 Table 1
+                                  Table 1
 
 5.  References
 
